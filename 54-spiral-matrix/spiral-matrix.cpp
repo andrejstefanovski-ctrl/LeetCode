@@ -1,30 +1,28 @@
 class Solution {
 public:
-    vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        int top=0, bottom=matrix.size()-1, left=0, right=matrix[0].size()-1;
-        vector<int> arr;
-        while (top<=bottom && left<=right) {
-            for (int i=left; i<=right; i++) {
-                arr.push_back(matrix[top][i]);
-            }
-            top++;
-            for (int i=top; i<=bottom; i++) {
-                arr.push_back(matrix[i][right]);
-            }
-            right--;
-            if (top<=bottom) {
-                for (int i=right; i>=left; i--) {
-                    arr.push_back(matrix[bottom][i]);
-                }
-                bottom--;
-            }
-            if (left<=right) {
-                for (int i=bottom; i>=top; i--) {
-                    arr.push_back(matrix[i][left]);
-                }
-                left++;
+    void helper(vector<vector<int>>& matrix, int left, int right, int top, int bottom, vector<int>& arr) {
+        if (left > right || top > bottom) return;
+        for (int i=left; i<=right; i++) {
+            arr.push_back(matrix[top][i]);
+        }
+        for (int i=top+1; i<=bottom; i++) {
+            arr.push_back(matrix[i][right]);
+        }
+        if (top < bottom) {
+            for (int i=right-1; i>=left; i--) {
+                arr.push_back(matrix[bottom][i]);
             }
         }
+        if (left < right) {
+            for (int i=bottom-1; i>top; i--) {
+                arr.push_back(matrix[i][left]);
+            }
+        }
+        helper(matrix, left+1, right-1, top+1, bottom-1, arr);
+    }
+    vector<int> spiralOrder(vector<vector<int>>& matrix) {
+        vector<int> arr;
+        helper(matrix, 0, matrix[0].size()-1, 0, matrix.size()-1, arr);
         return arr;
     }
 };
