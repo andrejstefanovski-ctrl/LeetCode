@@ -2,18 +2,18 @@ class Solution {
 public:
     void rotate(vector<vector<int>>& matrix) {
         int n=matrix.size();
-        int m=matrix[0].size();
-        int ctr=n-1;
-        vector<vector<int>> temp(n, vector<int>(m));
         for (int i=0; i<n; i++) {
-            for (int j=0; j<m; j++) {
-                temp[j][ctr] = matrix[i][j];
+            for (int j=i+1; j<n; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
             }
-            ctr--;
         }
         for (int i=0; i<n; i++) {
-            for (int j=0; j<n; j++) {
-                matrix[i][j] = temp[i][j];
+            for (int j=0; j<n/2; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[i][n-1-j];
+                matrix[i][n-1-j] = temp;
             }
         }
     }
